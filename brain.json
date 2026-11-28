@@ -1,7 +1,12 @@
 {
-  "version": "1.46.0",
-  "note": "NOCTIS brain pack — extra intent patterns for the local agent engine. Downloaded at first startup (cached to agent-brain.json) and merged with the built-in patterns. Edit this file on GitHub and RESTART the bot to grow its understanding without redeploying any code. Tool names must match the registry: create_user, create_server, create_node, dm, server_power, backup, list_servers, list_users, list_nodes, panel_status, delete_server, delete_node, delete_user, agent_help. Admin tools stay admin-gated no matter what this pack says.",
+  "version": "1.47.0",
+  "note": "NOCTIS brain pack — extra intent patterns for the local agent engine. Downloaded at first startup (cached to agent-brain.json) and merged with the built-in patterns. Edit this file on GitHub and RESTART the bot to grow its understanding without redeploying any code. Tool names must match the registry: quick_create (v1.47.0: 'create 4 2 40 @user'), create_user, create_server, create_node, dm, server_power, backup, list_servers, list_users, list_nodes, panel_status, delete_server, delete_node, delete_user, agent_help. Admin tools stay admin-gated no matter what this pack says.",
   "intents": [
+    { "tool": "quick_create", "patterns": [
+      "\\b(?:spin|stand)\\s?up\\b[^.!?]{0,40}\\b\\d+(?:\\.\\d+)?\\s+\\d+",
+      "\\bserver\\s+(?:with\\s+)?\\d+(?:\\.\\d+)?\\s*gb?\\s*(?:ram|memory)?\\s*[,/ ]\\s*\\d+\\s*(?:cores?|cpu)\\b",
+      "\\bgive\\s+\\S+\\s+\\d+\\s*gb\\b[^.!?]{0,30}\\b\\d+\\s*\\d*\\s*gb?\\b"
+    ]},
     { "tool": "create_user", "patterns": [
       "\\bnew\\s+panel\\s+account\\b",
       "\\b(?:register|sign\\s?up)\\s+(?:a\\s+|an\\s+)?(?:new\\s+)?(?:panel\\s+|pterodactyl\\s+)?(?:user|member|player)\\b",
@@ -27,27 +32,36 @@
     ]},
     { "tool": "backup", "patterns": [
       "\\bsave\\s+my\\s+server\\b",
-      "\\bsnapshot\\s+(?:my|the|our)\\s+server\\b"
+      "\\bsnapshot\\s+(?:my|the|our)\\s+server\\b",
+      "\\bbackup\\s+(?:everything|it|the\\s+server)\\b"
     ]},
     { "tool": "list_servers", "patterns": [
       "\\bwhat\\s+servers\\s+(?:do|have)\\s+(?:i|we)\\b",
       "\\bmy\\s+servers\\?*\\s*$",
-      "\\bshow\\s+me\\s+(?:my|our|all)\\s+servers\\b"
+      "\\bshow\\s+me\\s+(?:my|our|all)\\s+servers\\b",
+      "\\bwhat\\s+servers?\\s+(?:do\\s+i|have\\s+i|exist)\\b",
+      "\\bshow\\s+me\\s+my\\s+servers?\\b",
+      "\\bmy\\s+server\\s+list\\b"
     ]},
     { "tool": "list_nodes", "patterns": [
       "\\bwhat\\s+machines\\b",
       "\\bnode\\s+list\\b",
-      "\\bhow\\s+many\\s+machines\\b"
+      "\\bhow\\s+many\\s+machines\\b",
+      "\\b(?:which|what)\\s+nodes?\\s+(?:do\\s+we|are|have\\s+we|exist)\\b",
+      "\\bshow\\s+me\\s+the\\s+nodes?\\b"
     ]},
     { "tool": "panel_status", "patterns": [
       "\\bwhats\\s+the\\s+situation\\b",
-      "\\beverything\\s+(?:still\\s+)?(?:up|online|okay|ok)\\??\\s*$",
+      "\\beverything\\s+(?:still\\s+)?(?:up|online|okay|ok)\\?\\?\\s*$",
       "\\bhow\\s+(?:is|are)\\s+(?:things|it)\\s+going\\b",
-      "\\bpanel\\s+(?:report|summary|overview)\\b",
-      "\\bservers?\\s+(?:still\\s+)?running\\?*\\s*$",
+      "\\bpanel\\s+(?:report|summary|overview|health|state)\\b",
+      "\\bservers?\\s+(?:still\\s+)?running\\?\\?\\s*$",
       "\\buptime\\b",
       "\\bhosting\\s+(?:still\\s+)?(?:up|online)\\b",
-      "\\ball\\s+good\\?*\\s*$"
+      "\\ball\\s+good\\?\\?\\s*$",
+      "\\b(?:is\\s+)?everything\\s+(?:okay|ok|alright|good)\\b",
+      "\\bany\\s+(?:issues|problems|downtime|outages?)\\b",
+      "\\bhow\\s+are\\s+(?:the\\s+)?(?:servers?|nodes?|panel)\\s+doing\\b"
     ]},
     { "tool": "dm", "patterns": [
       "\\b(?:tell|message|ping|dm|notify)\\s+\\S+\\s+that\\b",
